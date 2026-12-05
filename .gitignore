@@ -16,3 +16,8 @@ Thumbs.db
 
 *.zip
 *.pdf
+
+# Study notes and unrelated scripts stay local
+scripts/
+Stage_*.pdf
+Final_Check_*.pdf
