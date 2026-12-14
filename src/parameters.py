@@ -15,18 +15,28 @@ Time unit: days.  Coverage: fraction (0.93 = 93%).
 """
 
 # ---------------------------------------------------------------- disease
-# CDC: rash appears about 14 days after exposure; a person is infectious
-# from 4 days before to 4 days after rash onset.
-#   latent period     = 14 - 4 = 10 days  (exposure -> start of infectiousness)
-#   infectious period = 4 + 4  =  8 days
+# CDC: a person is infectious from 4 days before to 4 days after rash onset,
+# so the infectious period is 8 days, half of it before the rash.
+# Version 4: latent and infectious periods are split into 4 stages each
+# (Erlang distributed; 2 infectious stages before the rash, 2 after).  The mean
+# latent period is set so that the model's mean generation interval,
+#   T_g = D_E + (D_I/2)(1 + 1/n) = D_E + 5 days,
+# matches the measured serial interval of measles, 11.7 days (Vink et al. 2014):
+# D_E = 7 days gives T_g = 12.0 days.  The CDC's typical 14 days from exposure
+# to rash would instead give D_E = 10 days and T_g = 15 days: used as a
+# sensitivity analysis.
 DISEASE = {
     "latent_days": dict(
-        value=10.0, low=8.0, high=12.0, status="fixed", source="cdc_clinical",
-        note="14-day exposure-to-rash minus 4 infectious days before rash; "
-             "range 8-12 is our sensitivity range"),
+        value=7.0, low=7.0, high=10.0, status="fixed", source="vink2014",
+        note="chosen so the mean generation interval (12.0 days) matches the measured "
+             "serial interval (11.7 days); 10 days (CDC exposure-to-rash 14 days "
+             "minus 4) is the sensitivity value"),
     "infectious_days": dict(
         value=8.0, low=6.0, high=9.0, status="fixed", source="cdc_clinical",
         note="4 days before to 4 days after rash; range is our sensitivity range"),
+    "stages": dict(
+        value=4, low=None, high=None, status="fixed", source=None,
+        note="4 latent and 4 infectious stages (2 before and 2 after the rash)"),
     "R0": dict(
         value=15.0, low=8.0, high=25.0, status="estimated", source="guerra2017",
         note="often quoted as 12-18, but Guerra et al. found estimates vary more "
@@ -67,18 +77,22 @@ OUTBREAKS = {
                    source="census_gaines",
                    note="Gaines County: 21,598 (2020 census), 23,956 (2025 est.). "
                         "Cases also occurred in 8 nearby counties (MMWR)"),
-        "N2": dict(value=5_000, low=1_000, high=15_000, status="estimated",
+        "N2": dict(value=5_000, low=50, high=15_000, status="assumed",
                    source="crisp2026",
                    note="NO published size for the close-knit community (MMWR names "
-                        "none). Estimate from data; 5,000 is a placeholder only"),
+                        "none). The network size is estimated in [50, 15,000]; the "
+                        "whole-community size 5,000 is an assumption used only by "
+                        "the response-only (H2) and heterogeneity (H4) models, "
+                        "varied 2,000-15,000"),
         "cov1": dict(value=0.932, low=0.773, high=0.946, status="fixed",
                      source="crisp2026",
                      note="statewide kindergarten MMR 93.2% (2024-25); affected "
                           "counties ranged 77.3-94.6%"),
-        "cov2": dict(value=0.30, low=0.0, high=0.80, status="estimated",
+        "cov2": dict(value=0.30, low=0.10, high=0.50, status="assumed",
                      source="fortune2025",
                      note="no direct measure: Gaines K-12 exemptions ~14% (2023-24) "
-                          "but home-schooled children are NOT counted (DSHS)"),
+                          "but home-schooled children are NOT counted (DSHS); fixed "
+                          "at 0.30 and varied 0.10-0.50"),
     },
     "upstate_sc": {
         "label": "Upstate South Carolina 2025-26",

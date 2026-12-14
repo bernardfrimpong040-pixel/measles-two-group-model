@@ -21,6 +21,8 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
+import figstyle
+
 from parameters import DISEASE, VACCINE, POPULATION_IMMUNITY, OUTBREAKS
 from model import critical_s2, effective_susceptibility
 
@@ -71,9 +73,17 @@ print("  Conclusion: school coverage overstates adult susceptibility; s1 must be
 # ---------------------------------------------------------------- 3. critical-coverage figure
 thetas = np.linspace(0, 1, 201)
 s1_values = [0.02, 0.04, 0.06]          # plausible general-population values
-colors = ["#9ecae1", "#4292c6", "#08306b"]
+colors = ["#6baed6", "#2171b5", "#08306b"]
+styles = [":", "--", "-"]
 
-fig, axes = plt.subplots(1, 3, figsize=(12, 4), sharey=True, constrained_layout=True)
+# Methods: fig_critical_coverage.png
+# 1. Next-generation matrix of the two-group model with R0 = 15 and two-dose efficacy 0.97.
+# 2. For each mixing value theta, the largest community susceptible share keeping R_v < 1,
+#    converted to the two-dose coverage the community needs, capped at 100%.
+# 3. Three general-population susceptible shares s1; community share p2 from Table 1 sizes.
+figstyle.apply()
+fig, axes = plt.subplots(1, 3, figsize=(figstyle.FULL_WIDTH, 2.6), sharey=True,
+                         constrained_layout=True)
 print(f"\nCRITICAL COMMUNITY COVERAGE c2* (R0 = {R0:g}, eps2 = {eps2})")
 for ax, (outbreak, e) in zip(axes, OUTBREAKS.items()):
     N1, N2 = e["N1"]["value"], e["N2"]["value"]
@@ -82,24 +92,26 @@ for ax, (outbreak, e) in zip(axes, OUTBREAKS.items()):
     for s1, col in zip(s1_values, colors):
         c2_star = np.array([(1 - critical_s2(R0, th, p1, s1)) / eps2 for th in thetas])
         c2_star = np.minimum(c2_star, 1.0)      # cannot vaccinate more than 100%
-        ax.plot(thetas, 100 * c2_star, color=col, lw=2, label=f"$s_1$ = {s1}")
+        ax.plot(thetas, 100 * c2_star, color=col, ls=styles[s1_values.index(s1)], lw=1.4,
+                label=f"$s_1$ = {s1}")
         for th in (0.5, 0.9):
             i = int(round(th * 200))
             print(f"      s1 = {s1}: theta = {th}: c2* = {100 * c2_star[i]:5.1f}%")
     cov2 = e["cov2"]["value"]
     if e["cov2"]["status"] == "fixed":
-        ax.axhline(100 * cov2, color="#b2182b", ls="--", lw=1.5,
-                   label=f"reported community coverage ({100 * cov2:.0f}%)")
-    ax.set_title(e["label"], loc="left", fontsize=11)
+        ax.axhline(100 * cov2, color=figstyle.GREY, ls="-.", lw=1.0,
+                   label="reported community coverage")
+    ax.set_title(e["label"])
     ax.set_xlabel(r"within-community mixing $\theta$")
-    ax.spines[["top", "right"]].set_visible(False)
     ax.set_ylim(0, 102)
 axes[0].set_ylabel("two-dose coverage the community needs (%)")
 # one shared legend below the three panels (South Carolina panel has every line)
 handles, labels = axes[1].get_legend_handles_labels()
-labels[-1] = "reported community coverage (SC 17%, Short Creek 8%)"
-fig.legend(handles, labels, loc="outside lower center", ncol=4, frameon=False, fontsize=9)
-fig.savefig(FIGURES / "fig_critical_coverage.png", dpi=200)
+fig.legend(handles, labels, loc="outside lower center", ncol=4, frameon=False)
+for ax, letter in zip(axes, "abc"):
+    figstyle.panel_letter(ax, letter)
+fig.savefig(FIGURES / "fig_critical_coverage.png")
+plt.close(fig)
 
 print(f"\nSaved {RESULTS / 'parameter_table.csv'}")
 print(f"Saved {FIGURES / 'fig_critical_coverage.png'}")

@@ -1,0 +1,4 @@
+outbreak,deterministic_total,share_dying_out_below_20,median_total_if_established,p05_total_if_established,p95_total_if_established,runs
+west_texas,803.969559362899,0.0,880.5,792.9,964.0999999999999,500
+upstate_sc,993.9672323527354,0.5,1040.0,1002.0,1082.1999999999998,500
+short_creek,568.6791212483339,0.54,744.5,35.900000000000006,998.55,500

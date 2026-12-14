@@ -1,0 +1,12 @@
+check,value,tolerance,passed,note
+closed-form R_v = numerical NGM radius,1.0662743603635736e-15,1e-06,True,"relative, worst of 300"
+no immunity: R_v = R0,1.7763568394002505e-15,1e-10,True,
+"theta = 1: R_v = max(R0 s1, R0 s2)",0.0,1e-10,True,
+theta = 0: R_v = R0 (p1 s1 + p2 s2),0.0,1e-10,True,
+theta = 1: critical s2 = 1/R0,0.0,1e-10,True,
+x* = 1 - s2*/s2,3.3306690738754696e-16,1e-10,True,"worst of 2000 draws with R_v > 1, K11 < 1"
+x* -> 1 - 1/R_v as p2 -> 0 (s1 = 0),0.0,0.001,True,p2 = 1e-4
+below critical coverage: grows,0.0,0.5,True,
+above critical coverage: dies out,0.0,0.5,True,
+Euler-Lotka recovers R from simulated growth,2.3306492148951936e-05,0.001,True,relative
+fastsim weekly onsets = LSODA,6.017957446147193e-06,0.01,True,"cases per week, total 4157.4"

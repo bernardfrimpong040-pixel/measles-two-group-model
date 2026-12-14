@@ -1,0 +1,10 @@
+outbreak,strategy,iterations,projected_gradient,converged,J_by_start
+west_texas,vaccination only,7,2.5256262414785624e-08,True,387.50/387.50/387.50
+west_texas,isolation only,28,8.996707780126872e-06,True,229.42/229.42/229.42
+west_texas,both,310,0.0010645100502619798,True,161.09/161.09/161.09
+upstate_sc,vaccination only,8,0.00064027415160961,True,167.57/167.57/167.57
+upstate_sc,isolation only,22,2.0759339206307542e-05,True,990.99/88.13/88.13
+upstate_sc,both,209,0.0032377639765046595,True,36.57/36.57/36.57
+short_creek,vaccination only,15,1.2980535235351809e-05,True,49.95/49.95/49.95
+short_creek,isolation only,17,5.556030831702086e-06,True,19.74/19.74/19.74
+short_creek,both,538,0.01994745365801487,True,18.54/18.54/18.54

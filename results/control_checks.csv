@@ -1,0 +1,12 @@
+check,value,tolerance,passed,what
+west_texas: no control = fitted model,0.0,0.001,True,cases 804.48 vs 804.48
+upstate_sc: no control = fitted model,0.0,0.001,True,cases 994.66 vs 994.66
+short_creek: no control = fitted model,1.623701223252283e-06,0.001,True,cases 580.63 vs 580.63
+compiled f = reference f,0.0,1e-12,True,"relative, 3 control settings"
+analytic Jacobian = complex-step Jacobian,1.9233347866507525e-16,1e-10,True,relative
+compiled states = reference,0.0,1e-12,True,relative
+compiled adjoints = reference,8.50174383651875e-16,1e-10,True,relative
+compiled switching = reference,8.259986710723034e-16,1e-10,True,relative
+complex-step Jacobian = finite differences,1.345403187993278e-09,1e-06,True,relative
+adjoint gradient = finite differences,2.4858860401204874e-05,0.001,True,8 weekly control values
+sweep J = direct-method J (relative),4.495761432478749e-06,0.01,True,"sweep 26.695 (converged True), direct 26.695"
